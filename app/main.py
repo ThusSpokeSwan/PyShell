@@ -94,15 +94,16 @@ def run_builtin(cmd, args):
         print(os.getcwd())
 
     elif cmd == "cd":
-        target = args[0] if args else os.environ.get("HOME")
-        if target == "~":
-            target = os.environ.get("HOME")
-        elif target.startswith("~/"):
-            target = os.path.join(os.environ.get("HOME", ""), target[2:])
+        if not args:
+            target = os.path.expanduser("~")
+        else:
+            target = os.path.expanduser(args[0])
         try:
             os.chdir(target)
         except FileNotFoundError:
             print(f"cd: {target}: No such file or directory", file=sys.stderr)
+        except NotADirectoryError:
+            print(f"cd: {target}: Not a directory", file=sys.stderr)
 
     elif cmd == "history":
         global history_written
@@ -119,7 +120,8 @@ def run_builtin(cmd, args):
                         if line.strip() == "":
                             continue
                         history.append(line)
-                        readline.add_history(line)
+                        if readline:
+                            readline.add_history(line)
             except FileNotFoundError:
                 print(f"history: {path}: No such file or directory", file=sys.stderr)
             return
@@ -248,7 +250,8 @@ def main():
                     if line.strip() == "":
                         continue
                     history.append(line)
-                    readline.add_history(line)
+                    if readline:
+                        readline.add_history(line)
             history_written = len(history)
         except FileNotFoundError:
             pass
@@ -269,7 +272,8 @@ def main():
 
         if command.strip():
             history.append(command)
-            readline.add_history(command)
+            if readline:
+                readline.add_history(command)
 
         if "|" in command:
             run_pipeline(command)
