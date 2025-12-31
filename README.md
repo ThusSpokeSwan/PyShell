@@ -26,6 +26,7 @@ This project explores how shells parse commands, execute programs, manage pipeli
 Supports piping commands using `|`:
 
     ls | grep py | wc -l
+    (Example shown for Unix-like systems; Windows equivalent commands also work.)
 
 ### Input / Output Redirection
 - Standard output:
@@ -43,12 +44,12 @@ Examples:
 ### Command History
 - Tracks command history in memory
 - Optional persistence via $HISTFILE
-- Readline support for navigating history (↑ / ↓)
+- Histroy navigation (↑ / ↓) when `readline` is available
 
 ### Tab Completion
 - Autocompletes built-in commands
 - Autocompletes executables available in $PATH
-- Displays suggestions on repeated TAB
+- Displays suggestions on repeated TAB when supported by the terminal
 
 ## Project Structure
 
@@ -65,13 +66,16 @@ Run directly:
 
     python app/main.py
 
+Note: Some command behavior (such as tab completion) may vary depending on the operating system and terminal emulator.
+
+
 ## Implementation Notes
 
 - Command parsing is handled using shlex
 - Redirection operators are parsed manually
 - Pipelines are implemented using os.pipe() and file descriptors
 - Built-in commands fully support piping and redirection
-- History and autocompletion are powered by readline
+- History and autocompletion use `readline` when available
 
 ## Limitations
 
