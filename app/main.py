@@ -3,7 +3,11 @@ import shutil
 import os
 import subprocess
 import shlex
-import readline
+
+try:
+    import readline
+except ImportError:
+    readline = None
 
 Builtins = ["echo", "type", "exit", "pwd", "cd", "history"]
 Builtins_Completions = ["echo", "exit"]
@@ -249,9 +253,10 @@ def main():
         except FileNotFoundError:
             pass
 
-    readline.set_completer(auto_complete)
-    readline.parse_and_bind("tab: complete")
-    readline.set_auto_history(False)
+    if readline:
+        readline.set_completer(auto_complete)
+        readline.parse_and_bind("tab: complete")
+        readline.set_auto_history(False)
 
     while True:
         stdout = sys.stdout
