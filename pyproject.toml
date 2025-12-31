@@ -1,0 +1,6 @@
+[project]
+name = "PyShell"
+version = "0.1.0"
+description = "A minimal Unix-like shell implemented in Python"
+requires-python = ">=3.10"
+dependencies = []
