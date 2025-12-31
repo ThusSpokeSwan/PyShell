@@ -26,7 +26,8 @@ This project explores how shells parse commands, execute programs, manage pipeli
 Supports piping commands using `|`:
 
     ls | grep py | wc -l
-    (Example shown for Unix-like systems; Windows equivalent commands also work.)
+    
+(Example shown for Unix-like systems; Windows equivalent commands also work.)
 
 ### Input / Output Redirection
 - Standard output:
